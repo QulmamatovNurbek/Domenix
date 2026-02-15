@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="uz" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Domen Ma'lumotlari — Professional WHOIS Lookup</title>
+  <meta name="description" content="Istalgan domen haqida batafsil WHOIS ma'lumot oling. Tez, ishonchli va bepul professional domen qidiruv platformasi." />
+  <meta name="theme-color" content="#000a18" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌐</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══ PARTICLE CANVAS ═══ -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- ═══ ANIMATED AURORA BLOBS ═══ -->
+  <div class="aurora">
+    <div class="aurora__blob aurora__blob--1"></div>
+    <div class="aurora__blob aurora__blob--2"></div>
+    <div class="aurora__blob aurora__blob--3"></div>
+    <div class="aurora__blob aurora__blob--4"></div>
+  </div>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="#" class="navbar__brand">
+        <span class="navbar__logo">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="12" stroke="url(#navGrad)" stroke-width="2" />
+            <ellipse cx="14" cy="14" rx="6" ry="12" stroke="url(#navGrad)" stroke-width="1.5" />
+            <line x1="2" y1="14" x2="26" y2="14" stroke="url(#navGrad)" stroke-width="1.5" />
+            <defs><linearGradient id="navGrad" x1="0" y1="0" x2="28" y2="28"><stop stop-color="#00d4ff"/><stop offset="1" stop-color="#7b2ff7"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="navbar__name">DomenInfo</span>
+      </a>
+      <div class="navbar__links">
+        <a href="#features" class="navbar__link">Imkoniyatlar</a>
+        <a href="#how" class="navbar__link">Qanday ishlaydi</a>
+        <a href="#search-section" class="navbar__link navbar__link--cta">🔍 Qidirish</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO SECTION ═══ -->
+  <header class="hero" id="hero">
+    <div class="hero__content">
+      <div class="hero__badge" data-animate="fade-up">
+        <span class="hero__badge-dot"></span>
+        Professional WHOIS Platform
+      </div>
+      <h1 class="hero__title" data-animate="fade-up" data-delay="100">
+        Domen <span class="gradient-text">Ma'lumotlari</span>
+      </h1>
+      <p class="hero__subtitle" data-animate="fade-up" data-delay="200">
+        Istalgan domen haqida to'liq ma'lumotni bir zumda oling — registrator, amal qilish muddati, nom serverlari va boshqa barcha tafsilotlar.
+        <strong>Bepul. Tez. Ishonchli.</strong>
+      </p>
+
+      <!-- ── Search Bar ── -->
+      <div class="search" id="search-section" data-animate="fade-up" data-delay="300">
+        <div class="search__glow"></div>
+        <div class="search__inner">
+          <div class="search__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <input
+            type="text"
+            id="domainInput"
+            class="search__input"
+            placeholder="Domenni kiriting (masalan: google.com)"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="searchBtn" class="search__btn" type="button">
+            <span class="search__btn-text">Qidirish</span>
+            <span class="search__btn-icon">→</span>
+          </button>
+        </div>
+        <p class="search__hint">Masalan: <button type="button" class="hint-domain" data-domain="google.com">google.com</button> · <button type="button" class="hint-domain" data-domain="github.com">github.com</button> · <button type="button" class="hint-domain" data-domain="kun.uz">kun.uz</button> · <button type="button" class="hint-domain" data-domain="zamin.uz">zamin.uz</button></p>
+      </div>
+
+      <!-- ── Stats ── -->
+      <div class="hero__stats" data-animate="fade-up" data-delay="400">
+        <div class="stat">
+          <span class="stat__number" data-count="1500">0</span><span class="stat__plus">+</span>
+          <span class="stat__label">TLD qo'llab-quvvatlanadi</span>
+        </div>
+        <div class="stat__divider"></div>
+        <div class="stat">
+          <span class="stat__number" data-count="100">0</span><span class="stat__plus">%</span>
+          <span class="stat__label">Bepul foydalanish</span>
+        </div>
+        <div class="stat__divider"></div>
+        <div class="stat">
+          <span class="stat__number" data-count="50">0</span><span class="stat__plus">ms</span>
+          <span class="stat__label">O'rtacha javob tezligi</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-indicator__mouse">
+        <div class="scroll-indicator__dot"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ LOADING OVERLAY ═══ -->
+  <div class="loader-overlay" id="loaderOverlay">
+    <div class="loader">
+      <div class="loader__ring"></div>
+      <div class="loader__ring"></div>
+      <div class="loader__ring"></div>
+      <p class="loader__text">Ma'lumotlar yuklanmoqda<span class="loader__dots"></span></p>
+    </div>
+  </div>
+
+  <!-- ═══ RESULTS SECTION ═══ -->
+  <section class="results" id="results">
+    <!-- Results injected by JS -->
+  </section>
+
+  <!-- ═══ FEATURES SECTION ═══ -->
+  <section class="features" id="features">
+    <div class="section-container">
+      <div class="section-header" data-animate="fade-up">
+        <span class="section-badge">Imkoniyatlar</span>
+        <h2 class="section-title">Nima uchun <span class="gradient-text">DomenInfo</span>?</h2>
+        <p class="section-desc">Eng kuchli va professional domen ma'lumotlari platformasi</p>
+      </div>
+
+      <div class="features__grid">
+        <div class="feature-card" data-animate="fade-up" data-delay="0">
+          <div class="feature-card__icon-wrap">
+            <div class="feature-card__icon">⚡</div>
+          </div>
+          <h3 class="feature-card__title">Chaqmoq tezligida</h3>
+          <p class="feature-card__desc">RDAP protokoli orqali millisekundlarda natija. Hech qanday kutish kerak emas.</p>
+        </div>
+        <div class="feature-card" data-animate="fade-up" data-delay="100">
+          <div class="feature-card__icon-wrap">
+            <div class="feature-card__icon">🔑</div>
+          </div>
+          <h3 class="feature-card__title">API kalit shart emas</h3>
+          <p class="feature-card__desc">Ro'yxatdan o'tish yoki API kalit kerak emas. Darhol foydalanishni boshlang.</p>
+        </div>
+        <div class="feature-card" data-animate="fade-up" data-delay="200">
+          <div class="feature-card__icon-wrap">
+            <div class="feature-card__icon">🌍</div>
+          </div>
+          <h3 class="feature-card__title">1500+ TLD qo'llab-quvvatlash</h3>
+          <p class="feature-card__desc">.com, .uz, .net, .org, .io va minglab boshqa domen kengaytmalari.</p>
+        </div>
+        <div class="feature-card" data-animate="fade-up" data-delay="300">
+          <div class="feature-card__icon-wrap">
+            <div class="feature-card__icon">🛡️</div>
+          </div>
+          <h3 class="feature-card__title">Xavfsiz va Maxfiy</h3>
+          <p class="feature-card__desc">So'rovlaringiz hech qanday serverda saqlanmaydi. To'liq xavfsizlik.</p>
+        </div>
+        <div class="feature-card" data-animate="fade-up" data-delay="400">
+          <div class="feature-card__icon-wrap">
+            <div class="feature-card__icon">📱</div>
+          </div>
+          <h3 class="feature-card__title">Har qanday qurilmada</h3>
+          <p class="feature-card__desc">Telefon, planshet, kompyuter — barcha qurilmalarda mukammal ishlaydi.</p>
+        </div>
+        <div class="feature-card" data-animate="fade-up" data-delay="500">
+          <div class="feature-card__icon-wrap">
+            <div class="feature-card__icon">🇺🇿</div>
+          </div>
+          <h3 class="feature-card__title">O'zbek tilida</h3>
+          <p class="feature-card__desc">To'liq o'zbek tilida interfeys. Qulay va tushunarli.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ HOW IT WORKS ═══ -->
+  <section class="how" id="how">
+    <div class="section-container">
+      <div class="section-header" data-animate="fade-up">
+        <span class="section-badge">Qo'llanma</span>
+        <h2 class="section-title">Qanday <span class="gradient-text">ishlaydi</span>?</h2>
+        <p class="section-desc">Uch oddiy qadam bilan istalgan domen haqida ma'lumot oling</p>
+      </div>
+
+      <div class="steps">
+        <div class="step" data-animate="fade-up" data-delay="0">
+          <div class="step__number">01</div>
+          <div class="step__content">
+            <h3 class="step__title">Domen nomini kiriting</h3>
+            <p class="step__desc">Qidiruv maydoniga tekshirmoqchi bo'lgan domen nomini yozing</p>
+          </div>
+        </div>
+        <div class="step__connector"></div>
+        <div class="step" data-animate="fade-up" data-delay="150">
+          <div class="step__number">02</div>
+          <div class="step__content">
+            <h3 class="step__title">Qidirish tugmasini bosing</h3>
+            <p class="step__desc">Tizim RDAP orqali domen ma'lumotlarini bir zumda topadi</p>
+          </div>
+        </div>
+        <div class="step__connector"></div>
+        <div class="step" data-animate="fade-up" data-delay="300">
+          <div class="step__number">03</div>
+          <div class="step__content">
+            <h3 class="step__title">Natijalarni ko'ring</h3>
+            <p class="step__desc">Barcha WHOIS ma'lumotlari chiroyli kartochkalarda ko'rsatiladi</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="12" stroke="url(#fGrad)" stroke-width="2"/>
+          <ellipse cx="14" cy="14" rx="6" ry="12" stroke="url(#fGrad)" stroke-width="1.5"/>
+          <line x1="2" y1="14" x2="26" y2="14" stroke="url(#fGrad)" stroke-width="1.5"/>
+          <defs><linearGradient id="fGrad" x1="0" y1="0" x2="28" y2="28"><stop stop-color="#00d4ff"/><stop offset="1" stop-color="#7b2ff7"/></linearGradient></defs>
+        </svg>
+        <span>DomenInfo</span>
+      </div>
+      <p class="footer__copy">© 2026 DomenInfo — Professional WHOIS Lookup Platform. Barcha huquqlar himoyalangan.</p>
+      <p class="footer__tech">HTML, CSS, JS bilan yaratilgan &nbsp;·&nbsp; RDAP Protokoli &nbsp;·&nbsp; 🇺🇿 O'zbekiston</p>
+    </div>
+  </footer>
+
+  <!-- ═══ BACK TO TOP ═══ -->
+  <button class="back-to-top" id="backToTop" aria-label="Yuqoriga qaytish">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
